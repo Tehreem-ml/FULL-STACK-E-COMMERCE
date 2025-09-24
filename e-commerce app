@@ -1,0 +1,54 @@
+E-Commerce app/
+  backend/
+    server.js
+    package.json
+  frontend/
+    index.html
+    app.js
+{
+  "name": "E-Commerse-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
+const express = require('express');
+const app = express();
+const PORT = 5000;
+
+app.get('/api/message', (req, res) => {
+  res.json({ message: 'Hello from Backend!' });              
+});
+
+app.listen(PORT, () => console.log(`Backend running on http://localhost:${PORT}`));
+
+cd backend
+npm install
+npm start
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Project</title>
+</head>
+<body>
+  <h1>Frontend Page</h1>
+  <button onclick="loadMessage()">Get Message</button>
+  <p id="output"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+async function loadMessage() {
+  const res = await fetch('http://localhost:5000/api/message');
+  const data = await res.json();
+  document.getElementById('output').innerText = data.message;
+}
+git remote add origin https://github.com/YOUR-USERNAME/ecommerce-app.git
+git push -u origin main
