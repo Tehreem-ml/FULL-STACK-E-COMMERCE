@@ -1,30 +1,25 @@
 E-Commerce app/
   backend/
-    server.js
-    package.json
-  frontend/
-    index.html
-    app.js
-{
-  "name": "E-Commerse-backend",
-  "version": "1.0.0",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.18.2"
-  }
-}
-const express = require('express');
-const app = express();
-const PORT = 5000;
+server.py file/
+from http.server import SimpleHTTPRequestHandler, HTTPServer
+import os
 
-app.get('/api/message', (req, res) => {
-  res.json({ message: 'Hello from Backend!' });              
-});
+host = "localhost"
+port = 3000
 
-app.listen(PORT, () => console.log(`Backend running on http://localhost:${PORT}`));
+# Change directory to frontend
+web_dir = os.path.join(os.path.dirname(__file__), '../frontend')
+os.chdir(web_dir)
+
+class MyHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/" or self.path == "/index.html":
+            self.path = "index.html"
+        return super().do_GET()
+
+server = HTTPServer((host, port), MyHandler)
+print(f"Server running at http://{host}:{port}")
+server.serve_forever()
 
 cd backend
 npm install
